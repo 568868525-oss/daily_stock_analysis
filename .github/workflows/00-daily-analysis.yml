@@ -595,6 +595,22 @@ jobs:
           fi
 
           # 执行分析
+          echo "调试：MODE=[$MODE]"
+          if [ -z "$STOCK_LIST" ]; then
+            echo "调试：STOCK_LIST 为空"
+          else
+            echo "调试：STOCK_LIST 非空，长度=${#STOCK_LIST}"
+          fi
+          if [ "$MODE" = "market-only" ]; then
+            echo "调试：本次走 market-only，仅大盘"
+            python main.py --market-review $FORCE_RUN_ARG
+          elif [ "$MODE" = "stocks-only" ]; then
+            echo "调试：本次走 stocks-only，仅个股"
+            python main.py --no-market-review $FORCE_RUN_ARG
+          else
+            echo "调试：本次走默认模式，大盘+个股"
+            python main.py $FORCE_RUN_ARG
+          fi
           if [ "$MODE" = "market-only" ]; then
             python main.py --market-review $FORCE_RUN_ARG
           elif [ "$MODE" = "stocks-only" ]; then
